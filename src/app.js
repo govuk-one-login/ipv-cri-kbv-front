@@ -6,9 +6,21 @@ import { fileURLToPath } from "node:url";
 import session from "express-session";
 import { DynamoDB } from "@aws-sdk/client-dynamodb";
 import connectDynamoDB from "connect-dynamodb";
-import { frontendUiMiddlewareIdentityBypass } from "@govuk-one-login/frontend-ui";
+import {
+  frontendUiMiddlewareIdentityBypass,
+  getHelmetConfig,
+  locals as frontendUiLocals,
+  settings as frontendUiSettings,
+} from "@govuk-one-login/frontend-ui";
 import { frontendVitalSignsInitFromApp } from "@govuk-one-login/frontend-vital-signs";
-import commonExpress from "@govuk-one-login/di-ipv-cri-common-express";
+import { appSetup } from "@govuk-one-login/di-ipv-cri-common-express/bootstrap/index.js";
+import { customFetchMiddleware } from "@govuk-one-login/di-ipv-cri-common-express/lib/custom-fetch.js";
+import { setProtocolHeader } from "@govuk-one-login/di-ipv-cri-common-express/lib/headers.js";
+import { setI18n } from "@govuk-one-login/di-ipv-cri-common-express/lib/i18next/index.js";
+import { setScenarioHeader } from "@govuk-one-login/di-ipv-cri-common-express/lib/scenario-headers.js";
+import { getRedisConfig } from "@govuk-one-login/di-ipv-cri-common-express/lib/redis.js";
+import { redirectAsErrorToCallback } from "@govuk-one-login/di-ipv-cri-common-express/lib/error-handling.js";
+import { oauth2Router } from "@govuk-one-login/di-ipv-cri-common-express/routes/oauth2/index.js";
 
 import {
   API,
@@ -24,17 +36,6 @@ import { setAPIConfig, setOAuthPaths } from "./lib/settings.js";
 import kbvRouter from "./app/kbv/index.js";
 
 const DynamoDBStore = connectDynamoDB(session);
-
-const { setup } = commonExpress.bootstrap;
-const setHeaders = commonExpress.lib.headers;
-const setScenarioHeaders = commonExpress.lib.scenarioHeaders;
-const { customFetchMiddleware } = commonExpress.lib.customFetch;
-const { setGTM, setLanguageToggle, setDeviceIntelligence } =
-  commonExpress.lib.settings;
-const { getGTM, getLanguageToggle, getDeviceIntelligence } =
-  commonExpress.lib.locals;
-const { setI18n } = commonExpress.lib.i18n;
-const helmetConfig = commonExpress.lib.helmet;
 
 const loggerConfig = {
   console: true,
@@ -60,13 +61,13 @@ const sessionConfig = {
   ...(SESSION_TABLE_NAME && { sessionStore: dynamoDBSessionStore }),
 };
 
-const { app, router } = setup({
+const { app, router } = await appSetup({
   config: { APP_ROOT: import.meta.dirname },
   port: false, /// Disabling the bootstrap starting the server.
   logs: loggerConfig,
   session: sessionConfig,
-  helmet: helmetConfig,
-  redis: SESSION_TABLE_NAME ? false : commonExpress.lib.redis(),
+  helmet: getHelmetConfig(),
+  redis: SESSION_TABLE_NAME ? false : getRedisConfig(),
   urls: {
     public: "/public",
   },
@@ -104,7 +105,7 @@ const { app, router } = setup({
         "/stylesheets",
       ],
     });
-    app.use(setHeaders);
+    app.use(setProtocolHeader);
   },
   overloadProtection: OVERLOAD_PROTECTION,
   dev: true,
@@ -120,11 +121,11 @@ setI18n({
   },
 });
 // Common express relies on 0/1 strings
-setLanguageToggle({ app, showLanguageToggle: "1" });
+frontendUiSettings.setLanguageToggle({ app, showLanguageToggle: true });
 
-setDeviceIntelligence({
+frontendUiSettings.setDeviceIntelligence({
   app,
-  deviceIntelligenceEnabled: "true",
+  deviceIntelligenceEnabled: true,
   deviceIntelligenceDomain: APP.DEVICE_INTELLIGENCE_DOMAIN,
 });
 
@@ -137,7 +138,7 @@ setAPIConfig({
 
 setOAuthPaths({ app, entryPointPath: APP.PATHS.KBV });
 
-setGTM({
+frontendUiSettings.setGTM({
   app,
   analyticsCookieDomain: APP.FRONTEND_DOMAIN,
   uaEnabled: false,
@@ -153,14 +154,14 @@ setGTM({
   ga4SelectContentEnabled: true,
 });
 
-router.use(getGTM);
-router.use(getLanguageToggle);
+router.use(frontendUiLocals.getGTM);
+router.use(frontendUiLocals.getLanguageToggle);
 router.use(frontendUiMiddlewareIdentityBypass);
-router.use(getDeviceIntelligence);
-router.use(setScenarioHeaders);
+router.use(frontendUiLocals.getDeviceIntelligence);
+router.use(setScenarioHeader);
 router.use(customFetchMiddleware);
 
-router.use("/oauth2", commonExpress.routes.oauth2);
+router.use("/oauth2", oauth2Router);
 
 router.use("/kbv", kbvRouter);
 
@@ -168,7 +169,7 @@ router.use("^/$", (req, res) => {
   res.render("index");
 });
 
-router.use(commonExpress.lib.errorHandling.redirectAsErrorToCallback);
+router.use(redirectAsErrorToCallback);
 
 /* Server configuration */
 const server = app.listen(PORT);
