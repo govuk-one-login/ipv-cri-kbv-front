@@ -25,7 +25,6 @@ import { oauth2Router } from "@govuk-one-login/di-ipv-cri-common-express/routes/
 import {
   API,
   APP,
-  LOG_LEVEL,
   PORT,
   SESSION_SECRET,
   SESSION_TABLE_NAME,
@@ -36,14 +35,6 @@ import { setAPIConfig, setOAuthPaths } from "./lib/settings.js";
 import kbvRouter from "./app/kbv/index.js";
 
 const DynamoDBStore = connectDynamoDB(session);
-
-const loggerConfig = {
-  console: true,
-  consoleJSON: true,
-  consoleLevel: LOG_LEVEL,
-  appLevel: LOG_LEVEL,
-  app: false,
-};
 
 const dynamodb = new DynamoDB({
   region: "eu-west-2",
@@ -64,7 +55,6 @@ const sessionConfig = {
 const { app, router } = await appSetup({
   config: { APP_ROOT: import.meta.dirname },
   port: false, /// Disabling the bootstrap starting the server.
-  logs: loggerConfig,
   session: sessionConfig,
   helmet: getHelmetConfig(),
   redis: SESSION_TABLE_NAME ? false : getRedisConfig(),
@@ -141,8 +131,6 @@ setOAuthPaths({ app, entryPointPath: APP.PATHS.KBV });
 frontendUiSettings.setGTM({
   app,
   analyticsCookieDomain: APP.FRONTEND_DOMAIN,
-  uaEnabled: false,
-  uaContainerId: "",
   ga4Enabled: true,
   ga4ContainerId: APP.GTM.GA4_CONTAINER_ID,
   analyticsDataSensitive: false,
