@@ -35,7 +35,8 @@ Run `git config --unset-all core.hooksPath` to reset your git hook settings.
 - `GA4_CONTAINER_ID` - Container ID for GA4, required for analytics to work correctly. Default value is `GTM-KD86CMZ`
 - `FRONTEND_DOMAIN` - Cookie domain to persist values throughout the different sections of the OneLogin journey. Default value is `localhost`
 - `DEVICE_INTELLIGENCE_DOMAIN` - Domain to apply to the device intelligence cookie if device intelligence is enabled. Defaults to `account.gov.uk`.
-- `BROWSER` - Run browser test via different browser types i.e. `firefox`
+- `LOG_LEVEL_DEBUG_NAME_OVERRIDES` - Allows configuration of debug-level logs for specific comma-separated logger name prefixes
+- `LOG_LEVEL_TRACE_NAME_OVERRIDES` - Allows configuration of trace-level logs for specific comma-separated logger name prefixes
 
 # Imposter
 

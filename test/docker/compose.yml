@@ -22,6 +22,7 @@ services:
       PORT: 5020
       NODE_ENV: development
       DEVICE_INTELLIGENCE_DOMAIN: localhost
+      LOG_LEVEL: debug
     ports:
       - "5020:5020"
     depends_on:
