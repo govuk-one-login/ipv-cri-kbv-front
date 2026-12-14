@@ -72,13 +72,10 @@ const { app, router } = setup({
   },
   publicDirs: ["../dist/public"],
   views: [
-    path.resolve(
-      path.dirname(
-        fileURLToPath(
-          import.meta.resolve("@govuk-one-login/di-ipv-cri-common-express")
-        )
-      ),
-      "components"
+    fileURLToPath(
+      import.meta.resolve(
+        "@govuk-one-login/di-ipv-cri-common-express/components"
+      )
     ),
     path.resolve("node_modules/@govuk-one-login/"),
     "views",
