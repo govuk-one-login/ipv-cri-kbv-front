@@ -10,6 +10,7 @@ import {
   frontendUiMiddlewareIdentityBypass,
   getHelmetConfig,
   locals as frontendUiLocals,
+  localsMiddleware,
   settings as frontendUiSettings,
 } from "@govuk-one-login/frontend-ui";
 import { frontendVitalSignsInitFromApp } from "@govuk-one-login/frontend-vital-signs";
@@ -145,6 +146,13 @@ frontendUiSettings.setGTM({
 router.use(frontendUiLocals.getGTM);
 router.use(frontendUiLocals.getLanguageToggle);
 router.use(frontendUiMiddlewareIdentityBypass);
+
+// hmpo-components previously installed the `ctx` nunjucks render-context
+// accessor and the recursiveRender translate wrapper on res.locals via its
+// locals middleware. With hmpo-components removed, frontend-ui provides a
+// functionally identical replacement that must be wired up explicitly so the
+// form/text/submit macros (which call ctx(...)) continue to render.
+router.use(localsMiddleware(app, app.get("nunjucks")));
 router.use(frontendUiLocals.getDeviceIntelligence);
 router.use(setScenarioHeader);
 router.use(customFetchMiddleware);
