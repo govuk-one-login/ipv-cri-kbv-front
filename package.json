@@ -50,7 +50,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "3.1181.0",
-    "@govuk-one-login/di-ipv-cri-common-express": "17.0.1",
+    "@govuk-one-login/di-ipv-cri-common-express": "18.0.0",
     "@govuk-one-login/frontend-analytics": "4.2.0",
     "@govuk-one-login/frontend-device-intelligence": "1.1.0",
     "@govuk-one-login/frontend-passthrough-headers": "1.0.0",
@@ -64,6 +64,7 @@
     "express-session": "1.19.0",
     "govuk-frontend": "5.10.2",
     "hmpo-form-wizard": "15.0.5",
+    "hmpo-i18n": "8.0.1",
     "sass": "1.97.3",
     "uglify-js": "3.17.4"
   }
