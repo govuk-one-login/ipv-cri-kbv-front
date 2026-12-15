@@ -42,8 +42,8 @@ preConfiguredValues:
     decerqueiraKenneth:
       label: "Decerqueria, Kenneth - Dilysu lefel 1"
 abandonRadio:
-  label: ""
-  legend: ""
+  label: " "
+  legend: " "
   hint: ""
   content: ""
   validation:

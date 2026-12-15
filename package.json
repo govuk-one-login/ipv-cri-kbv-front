@@ -10,12 +10,12 @@
     "start": "node src/app.js",
     "start:ci": "npm run build && NODE_ENV=development API_BASE_URL=http://127.0.0.1:8080/ DEVICE_INTELLIGENCE_DOMAIN=localhost npm start",
     "start:local:all": "NODE_ENV=development API_BASE_URL=http://localhost:8080/ npm-run-all -p -r imposter dev",
-    "dev": "nodemon src/app.js",
+    "dev": "nodemon src/app.js | pino-pretty",
     "build": "npm run build-sass && npm run build-js && npm run copy-assets",
     "build-sass": "rm -rf dist/public/stylesheets/application.css && sass --no-source-map src/assets/scss/application.scss dist/public/stylesheets/application.css --style compressed",
     "copy-assets": "mkdir -p dist/public/govuk && copyfiles -u 1 src/**/*.njk dist/ src/locales/**/** dist/ && copyfiles -u 3 src/assets/javascript/*.js dist/public/scripts && copyfiles -u 3 src/assets/images/** dist/public/images && cp node_modules/govuk-frontend/dist/govuk/govuk-frontend.min.js dist/public/govuk/govuk-frontend.min.js",
     "build-js": "npm run build-js:analytics && npm run build-js:device-intelligence && npm run build-js:all",
-    "build-js:analytics": "mkdir -p dist/public/javascripts; uglifyjs node_modules/@govuk-one-login/frontend-analytics/lib/analytics.js node_modules/@govuk-one-login/di-ipv-cri-common-express/src/assets/javascript/analytics/ua/init.js --beautify -o dist/public/javascripts/analytics.js",
+    "build-js:analytics": "mkdir -p dist/public/javascripts; uglifyjs node_modules/@govuk-one-login/frontend-analytics/lib/analytics.js --beautify -o dist/public/javascripts/analytics.js",
     "build-js:device-intelligence": "mkdir -p dist/public/javascripts; uglifyjs node_modules/@govuk-one-login/frontend-device-intelligence/build/esm/index.js -o dist/public/javascripts/deviceIntelligence.js",
     "build-js:all": "mkdir -p dist/public/javascripts; uglifyjs node_modules/govuk-frontend/dist/govuk-prototype-kit/init.js --beautify -o dist/public/javascripts/all.js",
     "minfiy-build-js": "uglifyjs src/assets/javascript/application.js -o src/assets/javascript/application.js -c -m && uglifyjs src/assets/javascript/cookies.js -o src/assets/javascript/cookies.js -c -m",
@@ -44,13 +44,14 @@
     "globals": "17.8.0",
     "nodemon": "^3.1.14",
     "npm-run-all2": "^9.1.0",
+    "pino-pretty": "^13.2.0",
     "playwright": "1.61.0",
     "prettier": "3.2.4",
     "vitest": "5.1.0"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "3.1181.0",
-    "@govuk-one-login/di-ipv-cri-common-express": "17.0.1",
+    "@govuk-one-login/di-ipv-cri-common-express": "19.1.0",
     "@govuk-one-login/frontend-analytics": "4.2.0",
     "@govuk-one-login/frontend-device-intelligence": "1.1.0",
     "@govuk-one-login/frontend-passthrough-headers": "1.0.0",
@@ -64,6 +65,7 @@
     "express-session": "1.19.0",
     "govuk-frontend": "5.10.2",
     "hmpo-form-wizard": "15.0.5",
+    "hmpo-i18n": "8.0.1",
     "sass": "1.97.3",
     "uglify-js": "3.17.4"
   }

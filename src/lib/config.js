@@ -26,8 +26,6 @@ export const APP = {
   FRONTEND_DOMAIN: process.env.FRONTEND_DOMAIN || "localhost",
 };
 
-export const LOG_LEVEL = process.env.LOG_LEVEL || "request";
-
 export const PORT = process.env.PORT || 5020;
 
 export const SESSION_SECRET = process.env.SESSION_SECRET;
@@ -35,11 +33,6 @@ export const SESSION_SECRET = process.env.SESSION_SECRET;
 export const SESSION_TABLE_NAME = process.env.SESSION_TABLE_NAME;
 
 export const SESSION_TTL = process.env.SESSION_TTL || 7200000; // two hours in ms
-
-export const REDIS = {
-  SESSION_URL: process.env.REDIS_SESSION_URL,
-  PORT: process.env.REDIS_PORT || 6379,
-};
 
 export const OVERLOAD_PROTECTION = {
   production: process.env.NODE_ENV === "production",

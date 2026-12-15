@@ -21,8 +21,8 @@ services:
       API_BASE_URL: http://imposter:8080
       PORT: 5020
       NODE_ENV: development
-      MAY_2025_REBRAND_ENABLED: true
       DEVICE_INTELLIGENCE_DOMAIN: localhost
+      LOG_LEVEL: debug
     ports:
       - "5020:5020"
     depends_on:
