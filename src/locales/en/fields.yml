@@ -51,8 +51,8 @@ preConfiguredValues:
       label: Decerqueria, Kenneth - Authenticated level 1
 
 abandonRadio:
-  label: ""
-  legend: ""
+  label: " "
+  legend: " "
   hint: ""
   content: ""
   validation:
