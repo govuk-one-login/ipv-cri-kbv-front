@@ -72,10 +72,6 @@ const { app, router } = await appSetup({
     path.resolve("node_modules/@govuk-one-login/"),
     "views",
   ],
-  translation: {
-    allowedLangs: ["en", "cy"],
-    fallbackLang: ["en"],
-  },
   middlewareSetupFn: (app) => {
     frontendVitalSignsInitFromApp(app, {
       interval: 60000,
