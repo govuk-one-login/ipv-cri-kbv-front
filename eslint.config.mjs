@@ -4,8 +4,12 @@ import { defineConfig } from "eslint/config";
 import globals from "globals";
 
 export default defineConfig(
+  {
+    ignores: ["**/dist/**/*"],
+  },
   js.configs.recommended,
   eslintConfigPrettier,
+
   {
     ignores: ["src/assets/**"],
     languageOptions: {
