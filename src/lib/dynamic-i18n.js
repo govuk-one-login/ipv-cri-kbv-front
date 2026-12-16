@@ -1,4 +1,4 @@
-import _ from "lodash";
+import { get } from "lodash-es";
 import createDebug from "debug";
 import * as dynamicKeys from "./dynamic/keys.js";
 
@@ -12,7 +12,7 @@ export const getFallbackTranslationFromFields = function (key, fields) {
   const keys = arrayify(key);
 
   return keys.reduce((acc, value) => {
-    return acc || _.get(fields, value);
+    return acc || get(fields, value);
   }, undefined);
 };
 
