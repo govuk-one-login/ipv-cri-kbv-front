@@ -11,7 +11,7 @@ WORKDIR /app
 COPY package.json package-lock.json .npmrc ./
 COPY /src ./src
 
-RUN npm ci --omit=dev && npm run build && npm prune
+RUN npm ci && npm run build && npm prune --omit=dev
 
 FROM node@${NODE_SHA} AS plain
 
